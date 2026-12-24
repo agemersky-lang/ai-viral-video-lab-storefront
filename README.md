@@ -15,6 +15,28 @@ The public repository is ready, but GitHub's Pages API denied automated activati
 
 Shopify, not this static site, handles the product page and payment checkout. Payment options depend on your store's country, configuration, and customer eligibility. Never put Shopify admin credentials, private API secrets, or customer data in this repository.
 
+## Add the designed page to your Shopify theme
+
+The file [`shopify/ai-viral-video-lab-custom-liquid.liquid`](shopify/ai-viral-video-lab-custom-liquid.liquid) is a complete branded sales section with an inline SVG star logo, responsive styling, course details, prompt preview, FAQ, and links to the Shopify product page.
+
+1. In Shopify Admin, open **Online Store → Themes → Customize** for the published theme.
+2. Select the home page. Choose **Add section → Custom liquid** (or add a Custom liquid block where your theme allows it).
+3. Open the `.liquid` file linked above, copy its full contents, paste them into the Custom liquid editor, and save.
+4. Preview on desktop and phone. Confirm each button opens the actual course product page.
+
+This only changes the sales page. It does not change Shopify inventory or delivery settings.
+
+## Fix “Sold out” for a digital course
+
+In Shopify Admin, open **Products → AI Viral Video Lab — Short-Form Video Course**:
+
+1. Set **Status** to **Active** and confirm **Online Store** is selected under sales channels and apps.
+2. In the product's shipping section, mark it as a digital product / turn off **This is a physical product** so checkout does not request shipping.
+3. Under **Inventory** for every variant, turn off **Track quantity** for this unlimited digital download. If you intentionally track a limited number of seats, keep tracking and enable **Continue selling when out of stock** only if you really intend to take orders after inventory reaches zero.
+4. In the Digital Downloads app, attach the course ZIP and test the order-delivery email. Place a test order before making the product available to customers.
+
+Don't just hide the “Sold out” label with theme code: Shopify may still block checkout if the variant is unavailable.
+
 ## Publish this storefront
 
 The GitHub Pages site URL is `https://agemersky-lang.github.io/ai-viral-video-lab-storefront/`. Once Pages finishes its first deployment, point the Shopify Online Store navigation or a custom domain to this storefront if desired. Course downloads are intentionally not stored in this public repository.
