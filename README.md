@@ -17,7 +17,7 @@ Shopify, not this static site, handles the product page and payment checkout. Pa
 
 ## Add the designed page to your Shopify theme
 
-The file [`shopify/ai-viral-video-lab-custom-liquid.liquid`](shopify/ai-viral-video-lab-custom-liquid.liquid) is a complete branded sales section with an inline SVG star logo, responsive styling, course details, prompt preview, FAQ, and links to the Shopify product page. The first screen has a prominent **Buy the course · $19.99** button and a secondary jump link to course details, so customers can start checkout without scrolling through the full sales page.
+The file [`shopify/ai-viral-video-lab-custom-liquid.liquid`](shopify/ai-viral-video-lab-custom-liquid.liquid) is a complete branded sales section with an inline SVG star logo, responsive styling, course details, prompt preview, FAQ, and Shopify checkout. The first-screen **Buy the course · $19.99** and **Get the course** buttons now jump down to the final purchase section on the same page; the button there opens the Shopify product checkout.
 
 1. In Shopify Admin, open **Online Store → Themes → Customize** for the published theme.
 2. Select the home page. Choose **Add section → Custom liquid** (or add a Custom liquid block where your theme allows it).
