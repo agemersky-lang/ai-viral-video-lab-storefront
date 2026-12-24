@@ -27,6 +27,10 @@
     .avl-button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 18px; padding: 0 20px; border: 0; border-radius: 3px; color: white; background: var(--avl-ink); font-size: 12px; font-weight: 750; text-decoration: none; transition: transform .2s, background .2s; }
     .avl-button:hover { color: white; background: #39402f; transform: translateY(-2px); }
     .avl-button span { color: var(--avl-lime); }
+    .avl-button-primary { min-height: 55px; padding: 0 24px; color: var(--avl-ink); background: var(--avl-lime); font-size: 13px; }
+    .avl-button-primary:hover { color: var(--avl-ink); background: #c9e969; }
+    .avl-button-primary span { color: var(--avl-ink); }
+    .avl-hero-secondary { color: #56584f; font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
     .avl-price-note { color: var(--avl-muted); font-size: 11px; }
     .avl-price-note strong { color: var(--avl-ink); }
     .avl-art { min-height: 410px; position: relative; display: grid; place-items: center; }
@@ -108,9 +112,10 @@
         <h1 class="avl-title" id="avl-title">From blank page<br>to <span>video posted.</span></h1>
         <p class="avl-lead">Learn a practical, beginner-friendly workflow for turning ideas into short-form videos—with AI as your creative assistant, not a replacement for your voice.</p>
         <div class="avl-actions">
-          <a class="avl-button" href="{{ routes.root_url }}products/ai-viral-video-lab">Explore the course <span aria-hidden="true">↗</span></a>
-          <span class="avl-price-note"><strong>$19.99 USD</strong> · One-time digital course pack</span>
+          <a class="avl-button avl-button-primary" href="{{ routes.root_url }}products/ai-viral-video-lab">Buy the course · $19.99 <span aria-hidden="true">↗</span></a>
+          <a class="avl-hero-secondary" href="#avl-course-details">See what's included ↓</a>
         </div>
+        <div class="avl-price-note" style="margin-top: 12px;"><strong>One-time digital purchase</strong> · Secure checkout through Shopify</div>
       </div>
       <div class="avl-art" role="img" aria-label="Illustrated preview of a short-form video idea">
         <div class="avl-orbit"></div>
@@ -130,7 +135,7 @@
 
   <div class="avl-ticker" aria-label="Course topics">IDEAS <span>✳</span> PROMPTING <span>✳</span> VISUAL STORYTELLING <span>✳</span> EDITING <span>✳</span> PUBLISHING</div>
 
-  <div class="avl-section">
+  <div class="avl-section" id="avl-course-details">
     <div class="avl-wrap">
       <div class="avl-kicker">THE COURSE ROADMAP</div>
       <h2 class="avl-section-title">One idea. A whole creative workflow.</h2>
