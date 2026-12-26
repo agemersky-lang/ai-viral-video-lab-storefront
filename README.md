@@ -38,12 +38,12 @@ Registering a domain has a cost and requires your Shopify account. I cannot purc
 
 ## Add the designed page to your Shopify theme
 
-The file [`shopify/ai-viral-video-lab-homepage-v2.liquid`](shopify/ai-viral-video-lab-homepage-v2.liquid) is the new recommended replacement: it removes the large bottom “Make something worth watching” purchase banner shown in the prior version and sends customers directly to the course product from the first-screen **Buy the course · $19.99** button. Use this new file when replacing the Custom Liquid section in Shopify. The previous version remains available as [`shopify/ai-viral-video-lab-custom-liquid.liquid`](shopify/ai-viral-video-lab-custom-liquid.liquid).
+The file [`shopify/ai-viral-video-lab-homepage-v3.liquid`](shopify/ai-viral-video-lab-homepage-v3.liquid) is the recommended replacement. Its first-screen **Buy the course** button scrolls down to a live Shopify product card on the same page; that card displays the Shopify product's current price and provides an **Add course to cart** button. The product card uses Shopify product handle `ai-viral-video-lab`. Version 2 remains available as [`shopify/ai-viral-video-lab-homepage-v2.liquid`](shopify/ai-viral-video-lab-homepage-v2.liquid), and the original section is in [`shopify/ai-viral-video-lab-custom-liquid.liquid`](shopify/ai-viral-video-lab-custom-liquid.liquid).
 
 1. In Shopify Admin, open **Online Store → Themes → Customize** for the published theme.
 2. Select the home page. Choose **Add section → Custom liquid** (or add a Custom liquid block where your theme allows it).
-3. Open `shopify/ai-viral-video-lab-homepage-v2.liquid`, copy its full contents, paste them into the Custom liquid editor, and save. Replace the prior Custom Liquid content rather than adding another copy.
-4. Preview on desktop and phone. Confirm the bottom banner is gone and each purchase button opens the actual course product page.
+3. Open `shopify/ai-viral-video-lab-homepage-v3.liquid`, copy its full contents, paste them into the Custom liquid editor, and save. Replace the prior Custom Liquid content rather than adding another copy.
+4. Confirm the product is published to Online Store and its handle is `ai-viral-video-lab`. Preview on desktop and phone. The top CTA should scroll to the product card near the bottom; its add-to-cart button submits the available Shopify variant.
 
 This only changes the sales page. It does not change Shopify inventory or delivery settings.
 

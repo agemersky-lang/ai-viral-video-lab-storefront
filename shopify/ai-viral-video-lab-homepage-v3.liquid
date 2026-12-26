@@ -1,0 +1,231 @@
+<section class="avl-store" aria-labelledby="avl-title">
+  {% assign avl_product = all_products['ai-viral-video-lab'] %}
+  <style>
+    .avl-store {
+      --avl-ink: #1d211b;
+      --avl-paper: #f7f6f0;
+      --avl-lime: #d7f477;
+      --avl-plum: #a94379;
+      --avl-muted: #66675f;
+      color: var(--avl-ink);
+      background: var(--avl-paper);
+      font-family: inherit;
+      overflow: hidden;
+    }
+    .avl-store * { box-sizing: border-box; }
+    .avl-wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .avl-brand { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+    .avl-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--avl-ink); background: var(--avl-lime); }
+    .avl-mark svg { width: 21px; height: 21px; }
+    .avl-hero { position: relative; padding: clamp(56px, 9vw, 112px) 0 76px; background: radial-gradient(ellipse at 87% 14%, #f7d8e8 0, transparent 30%), radial-gradient(ellipse at 78% 88%, #e8efcf 0, transparent 29%), var(--avl-paper); }
+    .avl-hero::before { position: absolute; inset: 0; pointer-events: none; content: ""; opacity: .2; background-image: radial-gradient(#4f5248 .7px, transparent .7px); background-size: 16px 16px; mask-image: linear-gradient(90deg, transparent 20%, #000); }
+    .avl-hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 45px; }
+    .avl-kicker { color: #647d29; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+    .avl-title { margin: 22px 0 19px; font-size: clamp(43px, 6.5vw, 76px); line-height: .99; letter-spacing: -.075em; }
+    .avl-title span { color: var(--avl-plum); }
+    .avl-lead { max-width: 550px; color: var(--avl-muted); font-size: 16px; line-height: 1.75; }
+    .avl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 25px; }
+    .avl-button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 18px; padding: 0 20px; border: 0; border-radius: 3px; color: white; background: var(--avl-ink); font-size: 12px; font-weight: 750; text-decoration: none; transition: transform .2s, background .2s; }
+    .avl-button:hover { color: white; background: #39402f; transform: translateY(-2px); }
+    .avl-button span { color: var(--avl-lime); }
+    .avl-button-primary { min-height: 55px; padding: 0 24px; color: var(--avl-ink); background: var(--avl-lime); font-size: 13px; }
+    .avl-button-primary:hover { color: var(--avl-ink); background: #c9e969; }
+    .avl-button-primary span { color: var(--avl-ink); }
+    .avl-hero-secondary { color: #56584f; font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .avl-price-note { color: var(--avl-muted); font-size: 11px; }
+    .avl-price-note strong { color: var(--avl-ink); }
+    .avl-art { min-height: 410px; position: relative; display: grid; place-items: center; }
+    .avl-orbit { position: absolute; width: min(390px, 90%); aspect-ratio: 1; border: 1px solid #d6dac8; border-radius: 50%; transform: scaleY(.72) rotate(-22deg); }
+    .avl-card { position: relative; width: min(300px, 75%); padding: 13px; background: #fff; box-shadow: 0 25px 65px #3437272b; transform: rotate(3deg); }
+    .avl-card-head { display: flex; justify-content: space-between; padding: 3px 4px 11px; color: #74756b; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+    .avl-scene { height: 270px; position: relative; overflow: hidden; background: linear-gradient(160deg, #edb9a7 0%, #f8d7a6 46%, #9db8a6 100%); }
+    .avl-sun { position: absolute; top: 36px; right: 37px; width: 66px; height: 66px; border-radius: 50%; background: #ffe8ad; }
+    .avl-hill { position: absolute; width: 150%; height: 50%; left: -20%; bottom: 31px; border-radius: 50% 50% 0 0; background: #758d76; transform: rotate(-9deg); }
+    .avl-hill-front { left: 20%; bottom: -65px; background: #344f46; transform: rotate(9deg); }
+    .avl-scene-copy { position: absolute; top: 34px; left: 19px; color: white; font-size: 17px; font-weight: 650; line-height: 1.2; text-shadow: 0 2px 6px #705d4b; }
+    .avl-scene-copy strong { color: var(--avl-lime); font-size: 22px; }
+    .avl-play { position: absolute; top: 50%; left: 50%; display: grid; width: 42px; height: 42px; place-items: center; padding-left: 3px; border: 1px solid #ffffffd9; border-radius: 50%; color: #fff; background: #0003; transform: translate(-50%,-50%); }
+    .avl-art-tag { position: absolute; padding: 11px 13px; color: var(--avl-ink); background: #fff; box-shadow: 0 8px 26px #2527171a; font-size: 9px; font-weight: 800; letter-spacing: .09em; }
+    .avl-tag-top { top: 28px; right: 0; transform: rotate(5deg); }
+    .avl-tag-bottom { bottom: 32px; left: 0; transform: rotate(-5deg); }
+    .avl-ticker { overflow: hidden; padding: 15px 0; color: #f1f0e8; background: var(--avl-ink); font-size: 10px; font-weight: 750; letter-spacing: .14em; text-align: center; }
+    .avl-ticker span { padding: 0 16px; color: var(--avl-lime); }
+    .avl-section { padding: clamp(52px, 7vw, 84px) 0; }
+    .avl-section-muted { background: #eeede7; }
+    .avl-section-title { max-width: 680px; margin: 12px 0 12px; font-size: clamp(32px, 4vw, 49px); line-height: 1.05; letter-spacing: -.06em; }
+    .avl-section-intro { max-width: 680px; margin-bottom: 30px; color: var(--avl-muted); font-size: 14px; line-height: 1.75; }
+    .avl-modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .avl-module { min-height: 204px; padding: 20px; color: var(--avl-ink); background: var(--avl-lime); }
+    .avl-module:nth-child(2) { background: #f2a6ca; }
+    .avl-module:nth-child(3) { background: #a9c5ff; }
+    .avl-module:nth-child(4) { background: #ffc59f; }
+    .avl-module:nth-child(5) { color: #fff; background: #24251f; }
+    .avl-module:nth-child(6) { background: #e4d7f3; }
+    .avl-module small { font-size: 9px; font-weight: 800; letter-spacing: .13em; opacity: .75; }
+    .avl-module h3 { margin: 25px 0 8px; font-size: 18px; line-height: 1.2; letter-spacing: -.03em; }
+    .avl-module p { margin: 0; font-size: 11px; line-height: 1.6; opacity: .83; }
+    .avl-two-col { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: start; }
+    .avl-list { margin: 0; padding: 0; list-style: none; }
+    .avl-list li { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid #deddd5; color: var(--avl-muted); font-size: 13px; line-height: 1.55; }
+    .avl-check { flex: 0 0 22px; display: grid; height: 22px; place-items: center; border-radius: 50%; color: var(--avl-ink); background: var(--avl-lime); font-size: 11px; font-weight: 800; }
+    .avl-check strong { color: var(--avl-ink); }
+    .avl-prompt { padding: 24px; color: #f5f4ed; background: #24251f; }
+    .avl-prompt-label { color: var(--avl-lime); font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+    .avl-prompt h3 { margin: 15px 0 10px; font-size: 22px; letter-spacing: -.04em; }
+    .avl-prompt p { margin: 0; color: #cbcbbf; font-size: 13px; line-height: 1.75; }
+    .avl-faq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .avl-faq details { padding: 17px; border: 1px solid #d9d8d0; background: #fff; }
+    .avl-faq summary { cursor: pointer; font-size: 13px; font-weight: 750; }
+    .avl-faq details p { margin: 11px 0 0; color: var(--avl-muted); font-size: 12px; line-height: 1.65; }
+    .avl-product { scroll-margin-top: 30px; padding: clamp(45px, 7vw, 76px) 20px; background: #e8eece; }
+    .avl-product-card { width: min(650px, 100%); margin: 0 auto; padding: clamp(24px, 5vw, 44px); border: 1px solid #d2d8bc; background: #fff; box-shadow: 9px 9px 0 #24251f12; text-align: center; }
+    .avl-product-card h2 { margin: 12px 0; font-size: clamp(29px, 4.5vw, 43px); line-height: 1.05; letter-spacing: -.055em; }
+    .avl-product-description { max-width: 470px; margin: 0 auto 18px; color: var(--avl-muted); font-size: 13px; line-height: 1.7; }
+    .avl-product-price { margin: 13px 0 18px; font-size: 25px; font-weight: 800; letter-spacing: -.04em; }
+    .avl-product-form { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .avl-add-button { min-width: 230px; min-height: 52px; padding: 0 22px; border: 0; color: white; background: var(--avl-ink); cursor: pointer; font: inherit; font-size: 13px; font-weight: 750; }
+    .avl-add-button:hover { background: #39402f; }
+    .avl-add-button:disabled { cursor: not-allowed; opacity: .55; }
+    .avl-product-help { margin-top: 14px; color: var(--avl-muted); font-size: 10px; }
+    @media (max-width: 760px) {
+      .avl-hero-grid, .avl-two-col { grid-template-columns: 1fr; gap: 28px; }
+      .avl-art { min-height: 360px; }
+      .avl-scene { height: 240px; }
+      .avl-modules { grid-template-columns: 1fr 1fr; }
+      .avl-faq { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .avl-wrap { width: min(100% - 30px, 1120px); }
+      .avl-modules { grid-template-columns: 1fr; }
+      .avl-module { min-height: 170px; }
+      .avl-art { min-height: 340px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .avl-button { transition: none; }
+    }
+  </style>
+
+  <div class="avl-hero">
+    <div class="avl-wrap avl-hero-grid">
+      <div>
+        <div class="avl-brand">
+          <span class="avl-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5 13.6 9l6.4-2.6-4.9 4.7 6.4 2.1-6.8.6 2.8 6.2-5-4.7-3.1 6.1 1-6.8-6.8.8 5.7-3.8-5.3-4.4 6.5 2L12 2.5Z" fill="currentColor"/></svg>
+          </span>
+          <span>AI VIRAL VIDEO LAB</span>
+        </div>
+        <div class="avl-kicker" style="margin-top: 28px;">A CREATOR'S FIELD GUIDE / COURSE 001</div>
+        <h1 class="avl-title" id="avl-title">From blank page<br>to <span>video posted.</span></h1>
+        <p class="avl-lead">Learn a practical, beginner-friendly workflow for turning ideas into short-form videos—with AI as your creative assistant, not a replacement for your voice.</p>
+        <div class="avl-actions">
+          <a class="avl-button avl-button-primary" href="#avl-product">Buy the course <span aria-hidden="true">↓</span></a>
+          <a class="avl-hero-secondary" href="#avl-course-details">See what's included ↓</a>
+        </div>
+        <div class="avl-price-note" style="margin-top: 12px;"><strong>One-time digital purchase</strong> · Secure checkout through Shopify</div>
+      </div>
+      <div class="avl-art" role="img" aria-label="Illustrated preview of a short-form video idea">
+        <div class="avl-orbit"></div>
+        <div class="avl-art-tag avl-tag-top">✳ IDEA → VIDEO</div>
+        <div class="avl-card">
+          <div class="avl-card-head"><span>YOUR NEXT BIG IDEA</span><span>•••</span></div>
+          <div class="avl-scene">
+            <div class="avl-sun"></div><div class="avl-hill"></div><div class="avl-hill avl-hill-front"></div>
+            <div class="avl-scene-copy">WHAT IF<br><strong>THE OCEAN</strong><br>HAD A SECRET?</div>
+            <div class="avl-play" aria-hidden="true">▶</div>
+          </div>
+        </div>
+        <div class="avl-art-tag avl-tag-bottom">✳ PROMPT TO PUBLISH</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="avl-ticker" aria-label="Course topics">IDEAS <span>✳</span> PROMPTING <span>✳</span> VISUAL STORYTELLING <span>✳</span> EDITING <span>✳</span> PUBLISHING</div>
+
+  <div class="avl-section" id="avl-course-details">
+    <div class="avl-wrap">
+      <div class="avl-kicker">THE COURSE ROADMAP</div>
+      <h2 class="avl-section-title">One idea. A whole creative workflow.</h2>
+      <p class="avl-section-intro">Move from “what should I post?” to a thoughtful, finished short-form video. Work through each step at your own pace and use the included workbook to make your own project.</p>
+      <div class="avl-modules">
+        <article class="avl-module"><small>01 / START HERE</small><h3>Find your angle</h3><p>Choose an audience, find useful ideas, and build content pillars that fit your interests and experience.</p></article>
+        <article class="avl-module"><small>02 / PROMPT SMARTER</small><h3>Give AI a clear brief</h3><p>Practice a simple prompt formula for ideation, scripts, revisions, and planning—without treating AI as a fact source.</p></article>
+        <article class="avl-module"><small>03 / WRITE THE STORY</small><h3>Shape a short script</h3><p>Turn one viewer question into an honest opening, a few visual beats, and a useful ending.</p></article>
+        <article class="avl-module"><small>04 / PLAN THE VISUALS</small><h3>Make each shot count</h3><p>Create a shot list and choose a feasible visual approach, from phone footage to original or AI-assisted assets.</p></article>
+        <article class="avl-module"><small>05 / FINISH STRONG</small><h3>Edit for clarity</h3><p>Assemble a rough cut, check pacing and captions, balance audio, and preview the final file on a phone.</p></article>
+        <article class="avl-module"><small>06–07 / PUBLISH & LEARN</small><h3>Learn from every post</h3><p>Publish responsibly, understand signals in context, test one change at a time, and build a sustainable process.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="avl-section avl-section-muted">
+    <div class="avl-wrap avl-two-col">
+      <div>
+        <div class="avl-kicker">WHAT YOU GET</div>
+        <h2 class="avl-section-title">A toolkit you can use again.</h2>
+        <p class="avl-section-intro">A practical digital course pack for building your first video and repeating the workflow on your next idea.</p>
+        <a class="avl-button" href="#avl-product">Get the course <span aria-hidden="true">↓</span></a>
+      </div>
+      <ul class="avl-list">
+        <li><span class="avl-check">✓</span><span><strong>Self-paced course guide</strong> with lessons covering ideas, prompting, scripts, visuals, editing, and publishing.</span></li>
+        <li><span class="avl-check">✓</span><span><strong>Creator workbook</strong> with a project brief, script canvas, shot list, asset log, and pre-publish checklist.</span></li>
+        <li><span class="avl-check">✓</span><span><strong>Reusable prompt library</strong> for generating ideas, improving scripts, planning shots, and reviewing a finished post.</span></li>
+        <li><span class="avl-check">✓</span><span><strong>Final video project</strong> that helps you put the process together and plan one next experiment.</span></li>
+        <li><span class="avl-check">✓</span><span><strong>Beginner-friendly approach.</strong> The course focuses on transferable skills; no particular paid AI subscription is required.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="avl-section">
+    <div class="avl-wrap avl-two-col">
+      <div class="avl-prompt">
+        <div class="avl-prompt-label">A SNEAK PEEK / CREATOR PROMPT</div>
+        <h3>Ask for a useful first draft.</h3>
+        <p>“My audience is [who you help]. They care about [topic]. Give me three 20-second video concepts with an accurate opening, three visual beats, and one useful takeaway. Keep it specific; flag claims I should verify.”</p>
+      </div>
+      <div>
+        <div class="avl-kicker">A BETTER WAY TO PROMPT</div>
+        <h2 class="avl-section-title">Less “make it go viral.” More useful direction.</h2>
+        <p class="avl-section-intro">Good prompts give AI a clear job, helpful context, and boundaries. Then you bring your own judgment: edit the draft, verify facts, and keep the final video true to your voice.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="avl-section avl-section-muted">
+    <div class="avl-wrap">
+      <div class="avl-kicker">GOOD TO KNOW</div>
+      <h2 class="avl-section-title">A few honest answers.</h2>
+      <div class="avl-faq">
+        <details><summary>Is this for beginners?</summary><p>Yes. It starts with choosing an audience and idea, then walks through a complete short-form video workflow. You can use a phone and tools you already have.</p></details>
+        <details><summary>What do I receive after checkout?</summary><p>The digital course pack includes the self-paced course guide, creator workbook, and reusable prompt library. The store owner must attach the ZIP to the Shopify product through a digital-download delivery app before selling.</p></details>
+        <details><summary>Do I need a paid AI tool?</summary><p>No specific paid AI subscription is required by the course. Tool features and terms change; check any tool's current pricing, privacy, and commercial-use terms.</p></details>
+        <details><summary>Will this make my videos go viral?</summary><p>No course can guarantee views, followers, or income. This teaches a repeatable creative workflow and ways to learn from your own posts.</p></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="avl-product" id="avl-product">
+    <div class="avl-product-card">
+      <div class="avl-kicker">GET THE COURSE</div>
+      {% if avl_product != blank %}
+        {% assign avl_variant = avl_product.selected_or_first_available_variant %}
+        <h2>{{ avl_product.title | escape }}</h2>
+        <p class="avl-product-description">{{ avl_product.description | strip_html | escape }}</p>
+        {% if avl_variant %}
+          <div class="avl-product-price">{{ avl_variant.price | money }}</div>
+          {% form 'product', avl_product, id: 'avl-product-form', class: 'avl-product-form' %}
+            <input type="hidden" name="id" value="{{ avl_variant.id }}">
+            <button class="avl-add-button" type="submit" name="add" {% unless avl_variant.available %}disabled{% endunless %}>
+              {% if avl_variant.available %}Add course to cart{% else %}Sold out{% endif %}
+            </button>
+          {% endform %}
+          <p class="avl-product-help">One-time digital purchase · Secure checkout through Shopify</p>
+        {% else %}
+          <p class="avl-product-description">This product does not have a purchasable variant yet. In Shopify Admin, add a variant and make it available to the Online Store.</p>
+        {% endif %}
+      {% else %}
+        <h2>Product setup needed</h2>
+        <p class="avl-product-description">Create and publish a Shopify product with the handle <strong>ai-viral-video-lab</strong>, then this purchase section will display its live price and add-to-cart button.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
