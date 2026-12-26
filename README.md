@@ -38,12 +38,12 @@ Registering a domain has a cost and requires your Shopify account. I cannot purc
 
 ## Add the designed page to your Shopify theme
 
-The file [`shopify/ai-viral-video-lab-custom-liquid.liquid`](shopify/ai-viral-video-lab-custom-liquid.liquid) is a complete branded sales section with an inline SVG star logo, responsive styling, course details, prompt preview, FAQ, and Shopify checkout. The first-screen **Buy the course · $19.99** and **Get the course** buttons now jump down to the final purchase section on the same page; the button there opens the Shopify product checkout.
+The file [`shopify/ai-viral-video-lab-homepage-v2.liquid`](shopify/ai-viral-video-lab-homepage-v2.liquid) is the new recommended replacement: it removes the large bottom “Make something worth watching” purchase banner shown in the prior version and sends customers directly to the course product from the first-screen **Buy the course · $19.99** button. Use this new file when replacing the Custom Liquid section in Shopify. The previous version remains available as [`shopify/ai-viral-video-lab-custom-liquid.liquid`](shopify/ai-viral-video-lab-custom-liquid.liquid).
 
 1. In Shopify Admin, open **Online Store → Themes → Customize** for the published theme.
 2. Select the home page. Choose **Add section → Custom liquid** (or add a Custom liquid block where your theme allows it).
-3. Open the `.liquid` file linked above, copy its full contents, paste them into the Custom liquid editor, and save.
-4. Preview on desktop and phone. Confirm each button opens the actual course product page.
+3. Open `shopify/ai-viral-video-lab-homepage-v2.liquid`, copy its full contents, paste them into the Custom liquid editor, and save. Replace the prior Custom Liquid content rather than adding another copy.
+4. Preview on desktop and phone. Confirm the bottom banner is gone and each purchase button opens the actual course product page.
 
 This only changes the sales page. It does not change Shopify inventory or delivery settings.
 
