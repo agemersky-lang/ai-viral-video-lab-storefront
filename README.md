@@ -15,6 +15,27 @@ The public repository is ready, but GitHub's Pages API denied automated activati
 
 Shopify, not this static site, handles the product page and payment checkout. Payment options depend on your store's country, configuration, and customer eligibility. Never put Shopify admin credentials, private API secrets, or customer data in this repository.
 
+## Show USD and use your own domain
+
+The screenshot shows the Shopify product price field using **EUR**. The sales-page snippet already labels the offer **$19.99 USD**, but only Shopify can change the actual checkout currency.
+
+### Change the store currency to USD
+
+1. In Shopify Admin, open **Settings → General** and look in **Store defaults** for **Store currency** (the exact labels can vary by admin version).
+2. Change the store currency to **USD**, save, then return to the product and confirm the price is **19.99 USD**. Check every other product, discounts, taxes, shipping settings, reports, and payout setup before selling: this is a store-wide currency change, and changing the currency symbol in theme code alone does not change what checkout charges.
+3. If Shopify locks the currency control or warns that a currency change is unavailable, stop and contact Shopify Support rather than trying to work around it. Confirm your Shopify Payments/payout currency and any existing order implications with Shopify before proceeding.
+
+### Replace `myshopify.com` in customer-facing URLs
+
+You chose **`aivideolab.com`** as the domain to try. I have not registered it; availability and price must be checked in your Shopify account.
+
+1. In Shopify Admin, open **Settings → Domains → Buy new domain**, search for `aivideolab.com`, and review the price and renewal terms. Purchase it there only if it is available and you accept the cost. If unavailable, choose another domain.
+2. In **Settings → Domains**, set the connected domain as the **primary domain** and wait for Shopify to finish connecting it and issuing HTTPS.
+3. Test the product page and checkout on the new domain. The Custom Liquid buttons use Shopify's `routes.root_url`, so they follow the connected Shopify domain automatically.
+4. The separate GitHub Pages landing page currently uses the old `myshopify.com` URL in `payment-config.js`. Once the custom domain is connected and tested, update that setting to `https://aivideolab.com/products/ai-viral-video-lab` and publish the change. Do not switch the link before the domain works, or the buy buttons may point to a broken URL.
+
+Registering a domain has a cost and requires your Shopify account. I cannot purchase or connect one from this session.
+
 ## Add the designed page to your Shopify theme
 
 The file [`shopify/ai-viral-video-lab-custom-liquid.liquid`](shopify/ai-viral-video-lab-custom-liquid.liquid) is a complete branded sales section with an inline SVG star logo, responsive styling, course details, prompt preview, FAQ, and Shopify checkout. The first-screen **Buy the course · $19.99** and **Get the course** buttons now jump down to the final purchase section on the same page; the button there opens the Shopify product checkout.
